@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 
 export default function ServicePage({
@@ -14,6 +14,11 @@ export default function ServicePage({
   images,
   tag,
 }) {
+  const [currentYear, setCurrentYear] = useState(2026);
+
+useEffect(() => {
+  setCurrentYear(new Date().getFullYear());
+}, []);
   const galleryRef = useRef(null);
 
   const [isBookingOpen, setIsBookingOpen] = useState(false);
@@ -201,7 +206,7 @@ Please contact me to confirm my appointment.
       </section>
 
       <footer className="service-footer">
-        <p>© {new Date().getFullYear()} Kristel Beauty Studio</p>
+        <p>© {currentYear} Kristel Beauty Studio</p>
         <Link href="/">Back to Home ↑</Link>
       </footer>
       {isBookingOpen && (
